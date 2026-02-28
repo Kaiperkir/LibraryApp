@@ -1,0 +1,53 @@
+﻿<Window x:Class="LibraryApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryApp"
+        mc:Ignorable="d"
+        Title="Библиотека книг" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <WrapPanel>
+                <Button Content="➕ Добавить книгу" Width="120" Height="30" Margin="5"/>
+                <Button Content="✏️ Редактировать" Width="120" Height="30" Margin="5"/>
+                <Button Content="❌ Удалить" Width="100" Height="30" Margin="5"/>
+                <Button Content="📚 Авторы" Width="100" Height="30" Margin="5"/>
+                <Button Content="🏷️ Жанры" Width="100" Height="30" Margin="5"/>
+            </WrapPanel>
+
+            <WrapPanel Margin="0,10,0,0">
+                <TextBox x:Name="SearchBox" Width="200" Height="30" Margin="5" />
+                <Button Content="🔍 Поиск" Width="80" Height="30" Margin="5"/>
+
+                <ComboBox x:Name="GenreFilter" Width="150" Height="30" Margin="5" 
+                          DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                <ComboBox x:Name="AuthorFilter" Width="150" Height="30" Margin="5"
+                          DisplayMemberPath="LastName" SelectedValuePath="Id"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Таблица книг -->
+        <DataGrid x:Name="BooksGrid" Grid.Row="1" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.LastName}" Width="120"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="120"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="70"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="120"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding QuantityInStock}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
